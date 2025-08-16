@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sreeharsha N — MCA Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f15;
+      --card: #0f1622;
+      --muted: #9fb0c0;
+      --text: #e8f0f7;
+      --accent: #6ee7b7; /* teal */
+      --accent-2: #60a5fa; /* blue */
+      --ring: rgba(110, 231, 183, 0.5);
+      --shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+      --border: rgba(255,255,255,0.08);
+    }
+    [data-theme="light"] {
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --muted: #5b7083;
+      --text: #111827;
+      --accent: #059669; /* emerald */
+      --accent-2: #2563eb; /* blue */
+      --ring: rgba(37, 99, 235, 0.35);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --border: rgba(17, 24, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(96,165,250,0.15), transparent 60%),
+                  radial-gradient(1000px 700px at -10% 20%, rgba(110,231,183,0.12), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 100px; }
+
+    /* Header */
+    .header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(160%) blur(8px);
+      background: color-mix(in oklab, var(--bg) 80%, transparent);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: flex; gap: 16px; align-items: center; }
+    .avatar {
+      width: 60px; height: 60px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display:grid;place-items:center; color:#001b1b; font-weight:800; font-size:22px;
+      box-shadow: var(--shadow);
+    }
+    .title h1 { margin: 0; font-size: 28px; letter-spacing: 0.2px; }
+    .title p { margin: 2px 0 0; color: var(--muted); font-weight: 500; }
+
+    .actions { display: flex; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 12px; cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease, background .2s ease, border-color .2s ease;
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--ring); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #001b1b; }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-top: 22px; }
+
+    .card {
+      grid-column: span 12;
+      background: color-mix(in oklab, var(--card) 94%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 900px) {
+      .col-4 { grid-column: span 4; }
+      .col-8 { grid-column: span 8; }
+      .col-6 { grid-column: span 6; }
+    }
+
+    h2 { font-size: 18px; margin: 0 0 14px; letter-spacing: .3px; }
+
+    .tag {
+      display:inline-flex; align-items:center; padding:6px 10px; border-radius: 999px;
+      border:1px solid var(--border); background: color-mix(in oklab, var(--card) 80%, transparent);
+      margin:4px; font-weight:600; font-size:13px;
+    }
+
+    .skill { display:flex; align-items:center; justify-content:space-between; margin: 12px 0; }
+    .skill .name { font-weight:600; }
+    .bar { height: 10px; background: #1f2937; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar > span { display:block; height:100%; width:0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; transition: width 1.2s ease; }
+
+    .list { display:grid; gap: 10px; }
+    .item { padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in oklab, var(--card) 90%, transparent); display:flex; align-items:center; justify-content:space-between; }
+    .item .meta { display:flex; gap:10px; align-items:center; }
+    .badge { font-size: 12px; font-weight:700; padding: 4px 8px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-2), var(--accent)); color:#001b1b; }
+
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 8px; }
+    .input, select {
+      background: var(--card); color: var(--text); border:1px solid var(--border);
+      padding: 10px 12px; border-radius: 10px; font-size: 14px; outline:none;
+    }
+    .input:focus, select:focus { border-color: var(--ring); box-shadow: 0 0 0 3px var(--ring); }
+
+    .footer { text-align:center; color: var(--muted); margin-top: 40px; }
+    .sep { height:1px; background: var(--border); margin: 12px 0 0; }
+
+    /* Print (for Save as PDF) */
+    @media print {
+      body { background: white; }
+      .header { position: static; backdrop-filter: none; border: none; }
+      .btn, .toolbar, #themeToggle { display: none !important; }
+      .card { box-shadow: none; }
+      .wrap { padding: 0; }
+      .footer { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="avatar" title="SN">SN</div>
+        <div class="title">
+          <h1>Sreeharsha N</h1>
+          <p>MCA Student • Web & Software Enthusiast</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="themeToggle" title="Toggle theme">🌓 Theme</button>
+        <a class="btn" href="#" onclick="window.print()" title="Save as PDF">🖨️ Save as PDF</a>
+        <a class="btn primary" href="mailto:youremail@example.com" title="Email">✉️ Contact</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- About -->
+      <section class="card col-8">
+        <h2>About</h2>
+        <p>
+          I'm <strong>Sreeharsha N</strong>, an <strong>MCA</strong> student passionate about building clean, efficient, and user‑friendly applications.
+          I enjoy full‑stack development, databases, and turning ideas into working products. Currently exploring
+          modern JavaScript, PHP + MySQL, and cloud fundamentals.
+        </p>
+        <div style="margin-top:10px">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">PHP</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Git</span>
+        </div>
+      </section>
+
+      <!-- Quick Details -->
+      <section class="card col-4">
+        <h2>Details</h2>
+        <div class="list">
+          <div class="item"><div class="meta"><strong>Program</strong></div><div>MCA</div></div>
+          <div class="item"><div class="meta"><strong>Location</strong></div><div>India </div></div>
+          <div class="item"><div class="meta"><strong>Open to</strong></div><div>Internships • Projects</div></div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="card col-6">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2>Skills</h2>
+          <div>
+            <button class="btn" onclick="openSkillDialog()">＋ Add Skill</button>
+          </div>
+        </div>
+        <div id="skills" class="skills"></div>
+      </section>
+
+      <!-- Certificates -->
+      <section class="card col-6">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2>Certificates</h2>
+          <div>
+            <button class="btn" onclick="openCertDialog()">＋ Add Certificate</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input class="input" id="certSearch" placeholder="Search certificate, issuer..." />
+          <select id="certSort" class="input">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="name">Name A→Z</option>
+          </select>
+        </div>
+        <div id="certList" class="list"></div>
+      </section>
+
+      <!-- Education -->
+      <section class="card col-12">
+        <h2>Education</h2>
+        <div class="item">
+          <div>
+            <div class="meta">
+              <span class="badge">MCA</span>
+              <strong style="margin-left:8px;">Master of Computer Applications</strong>
+            </div>
+            <div style="color:var(--muted); font-size:14px; margin-top:4px;">2024 — 2026 (expected)</div>
+          </div>
+          <div>CGPA: 8.8</div>
+        </div>
+      </section>
+
+      <!-- Projects (optional showcase) -->
+      <section class="card col-12">
+        <h2>Projects</h2>
+        <div class="list" id="projects">
+          <div class="item">
+            <div>
+              <strong>Online Quiz Platform</strong>
+              <div style="color:var(--muted); font-size:14px;">HTML • CSS • JS • PHP • MySQL</div>
+            </div>
+            <div>
+              <a class="btn" href="#" title="Demo">Demo</a>
+              <a class="btn" href="#" title="Source code">Code</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">© <span id="year"></span> Sreeharsha N • Built with HTML, CSS & JS<div class="sep"></div></div>
+  </div>
+
+  <!-- Dialogs -->
+  <dialog id="skillDialog" style="border:none; border-radius:16px; padding:20px; width: min(420px, 90vw); background:var(--card); color:var(--text); box-shadow: var(--shadow);">
+    <form method="dialog">
+      <h3 style="margin:0 0 10px;">Add Skill</h3>
+      <label>Skill name<br><input class="input" id="skillName" required placeholder="e.g., JavaScript" style="width:100%"></label>
+      <br><br>
+      <label>Proficiency (0–100%)<br><input class="input" id="skillLevel" type="number" min="0" max="100" value="70" style="width:100%"></label>
+      <br><br>
+      <menu style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn" value="cancel">Cancel</button>
+        <button class="btn primary" value="default" id="saveSkill">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="certDialog" style="border:none; border-radius:16px; padding:20px; width: min(520px, 92vw); background:var(--card); color:var(--text); box-shadow: var(--shadow);">
+    <form method="dialog">
+      <h3 style="margin:0 0 10px;">Add Certificate</h3>
+      <label>Title<br><input class="input" id="certTitle" required placeholder="e.g., JavaScript Essentials" style="width:100%"></label>
+      <br><br>
+      <label>Issuer<br><input class="input" id="certIssuer" placeholder="e.g., Coursera / Udemy / NPTEL" style="width:100%"></label>
+      <br><br>
+      <label>Year<br><input class="input" id="certYear" type="number" min="2000" max="2100" value="2025" style="width:100%"></label>
+      <br><br>
+      <label>Verification Link (optional)<br><input class="input" id="certLink" type="url" placeholder="https://..." style="width:100%"></label>
+      <br><br>
+      <menu style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn" value="cancel">Cancel</button>
+        <button class="btn primary" value="default" id="saveCert">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script>
+    // --- Theme ---
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'light' ? '' : 'light';
+      if (next) document.documentElement.setAttribute('data-theme', next); else document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('theme', next);
+    });
+
+    // --- Footer year ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // --- Skills data ---
+    const skillsEl = document.getElementById('skills');
+    const skillDialog = document.getElementById('skillDialog');
+    const skillName = document.getElementById('skillName');
+    const skillLevel = document.getElementById('skillLevel');
+
+    let skills = JSON.parse(localStorage.getItem('skills-v1') || '[]');
+    if (skills.length === 0) {
+      skills = [
+        { name: 'HTML', level: 85 },
+        { name: 'CSS', level: 80 },
+        { name: 'JavaScript', level: 75 },
+        { name: 'PHP', level: 70 },
+        { name: 'MySQL', level: 70 },
+        { name: 'Git', level: 65 },
+      ];
+    }
+
+    function renderSkills() {
+      skillsEl.innerHTML = skills.map((s, i) => `
+        <div class="skill">
+          <div class="name">${s.name}</div>
+          <div style="flex:1; margin: 0 12px;" class="bar"><span style="width:${0}%" data-target="${s.level}"></span></div>
+          <div style="min-width:42px; text-align:right;">${s.level}%</div>
+          <button class="btn" title="Remove" onclick="removeSkill(${i})">✕</button>
+        </div>`).join('');
+      animateBars();
+      localStorage.setItem('skills-v1', JSON.stringify(skills));
+    }
+
+    function animateBars() {
+      const bars = document.querySelectorAll('.bar > span');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { const t = +e.target.dataset.target; e.target.style.width = t + '%'; } });
+      }, { threshold: 0.4 });
+      bars.forEach(b => observer.observe(b));
+    }
+
+    function openSkillDialog(){ skillName.value=''; skillLevel.value=70; skillDialog.showModal(); }
+    document.getElementById('saveSkill').addEventListener('click', () => {
+      if (!skillName.value.trim()) return;
+      const lvl = Math.min(100, Math.max(0, +skillLevel.value || 0));
+      skills.push({ name: skillName.value.trim(), level: lvl });
+      renderSkills();
+    });
+    window.removeSkill = (i) => { skills.splice(i,1); renderSkills(); };
+
+    // --- Certificates data ---
+    const certDialog = document.getElementById('certDialog');
+    const certTitle = document.getElementById('certTitle');
+    const certIssuer = document.getElementById('certIssuer');
+    const certYear = document.getElementById('certYear');
+    const certLink = document.getElementById('certLink');
+    const certList = document.getElementById('certList');
+    const certSearch = document.getElementById('certSearch');
+    const certSort = document.getElementById('certSort');
+
+    let certs = JSON.parse(localStorage.getItem('certs-v1') || '[]');
+    if (certs.length === 0) {
+      certs = [
+        { title: 'JavaScript Essentials', issuer: 'Coursera', year: 2025, link: '' },
+        { title: 'PHP & MySQL Fundamentals', issuer: 'Udemy', year: 2024, link: '' },
+        { title: 'Data Structures in C', issuer: 'NPTEL', year: 2023, link: '' },
+      ];
+    }
+
+    function sortCerts(arr) {
+      const mode = certSort.value;
+      const copy = [...arr];
+      if (mode === 'new') copy.sort((a,b) => b.year - a.year);
+      else if (mode === 'old') copy.sort((a,b) => a.year - b.year);
+      else if (mode === 'name') copy.sort((a,b) => a.title.localeCompare(b.title));
+      return copy;
+    }
+
+    function renderCerts() {
+      const q = certSearch.value.trim().toLowerCase();
+      const filtered = sortCerts(certs).filter(c => `${c.title} ${c.issuer} ${c.year}`.toLowerCase().includes(q));
+      certList.innerHTML = filtered.map((c, i) => `
+        <div class="item">
+          <div>
+            <div class="meta">
+              <span class="badge">${c.year}</span>
+              <strong style="margin-left:8px;">${c.title}</strong>
+            </div>
+            <div style="color:var(--muted); font-size:14px; margin-top:4px;">${c.issuer || ''}</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            ${c.link ? `<a class="btn" href="${c.link}" target="_blank" rel="noopener">Verify</a>` : ''}
+            <button class="btn" title="Remove" onclick="removeCert(${i})">✕</button>
+          </div>
+        </div>`).join('');
+      localStorage.setItem('certs-v1', JSON.stringify(certs));
+    }
+
+    function openCertDialog(){ certTitle.value=''; certIssuer.value=''; certYear.value=new Date().getFullYear(); certLink.value=''; certDialog.showModal(); }
+    document.getElementById('saveCert').addEventListener('click', () => {
+      if (!certTitle.value.trim()) return;
+      certs.push({ title: certTitle.value.trim(), issuer: certIssuer.value.trim(), year: +certYear.value || new Date().getFullYear(), link: certLink.value.trim() });
+      renderCerts();
+    });
+    window.removeCert = (i) => { certs.splice(i,1); renderCerts(); };
+
+    certSearch.addEventListener('input', renderCerts);
+    certSort.addEventListener('change', renderCerts);
+
+    // Initial renders
+    renderSkills();
+    renderCerts();
+  </script>
+</body>
+</html>
